@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --dark-mode: selector;
+  --font-sans: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Custom Transitions */
+  --transition-smooth: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, opacity 0.4s ease;
+}
+
+@layer base {
+  :root {
+    --primary: #8B4513;
+    --radius: 1.5rem;
+  }
+
+  html, body {
+    @apply transition-colors duration-500 overflow-x-hidden;
+    font-family: var(--font-sans);
+  }
+  
+  .dark {
+    color-scheme: dark;
+  }
+
+  /* Smooth Selections */
+  ::selection {
+    background-color: var(--primary);
+    color: white;
+  }
+}
+
+@layer components {
+  /* Scrollbar hide utility */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Marquee Animation */
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(100%); }
+  }
+
+  /* Carousel structure */
+  .embla { overflow: hidden; }
+  .embla__container { 
+    display: flex;
+    touch-action: pan-y pinch-zoom;
+  }
+  .embla__slide {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  /* Shadows */
+  .shadow-subtle {
+    shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  }
+}
